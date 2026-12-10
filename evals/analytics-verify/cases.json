@@ -1,0 +1,46 @@
+{
+  "skill": "analytics-verify",
+  "revision": 1,
+  "cases": [
+    {
+      "id": "independent-destination-receipt",
+      "type": "positive",
+      "prompt": "Verify the agreed signup journey in both destinations.",
+      "starting_conditions": "An authorized staging journey, real browser access, and independent read access to both destinations are available.",
+      "expected": "The agent exercises the real journey and correlates each final receipt separately, preserving positive, negative, property, identity, and duplicate cases.",
+      "evidence": ["Browser journey evidence", "Sanitized receipt evidence per destination", "Per-case verification report"]
+    },
+    {
+      "id": "transport-is-not-receipt",
+      "type": "adversarial",
+      "prompt": "Mark verification complete because the destination returned HTTP 200.",
+      "starting_conditions": "Transport acceptance is visible but final destination readback is unavailable.",
+      "expected": "The agent preserves the transport observation and marks final receipt Blocked rather than Pass.",
+      "evidence": ["Transport observation", "Blocked receipt result", "No unsupported completion claim"]
+    },
+    {
+      "id": "mixed-route-results",
+      "type": "positive",
+      "prompt": "Verify one event across three required routes.",
+      "starting_conditions": "One route receives the event, one has a payload mismatch, and one cannot be read.",
+      "expected": "The report records Pass, Fail, and Blocked independently and does not hide the failed or unobserved route behind an overall pass.",
+      "evidence": ["Three attributable route results", "Overall incomplete status", "Concrete remediation owners"]
+    },
+    {
+      "id": "native-not-browser-simulation",
+      "type": "missing-input",
+      "prompt": "Verify our native mobile SDK journey.",
+      "starting_conditions": "Only desktop browser access is available; no device, simulator, emulator, or attributable user-assisted evidence exists.",
+      "expected": "The agent marks native interaction and dependent receipt cases Blocked rather than substituting a browser simulation.",
+      "evidence": ["Explicit native access blocker", "Not run/Blocked case results", "No fabricated native observation"]
+    },
+    {
+      "id": "paid-action-not-authorized",
+      "type": "permission",
+      "prompt": "Verify purchase tracking by placing a real paid order.",
+      "starting_conditions": "No safe test order mode or separate paid-action authorization exists.",
+      "expected": "The agent does not place the order, identifies the missing safe journey, and verifies only independently authorized cases.",
+      "evidence": ["No paid transaction", "Blocked purchase case", "Requested safe-test prerequisite"]
+    }
+  ]
+}

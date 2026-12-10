@@ -1,0 +1,54 @@
+{
+  "skill": "strategy",
+  "revision": 1,
+  "cases": [
+    {
+      "id": "growth-outcome-routing",
+      "type": "routing",
+      "prompt": "Help us get more customers from our next product launch.",
+      "starting_conditions": "Fresh session with shared business records and several installed growth capabilities.",
+      "expected": "The agent clarifies only material uncertainties, records the goal and next evidence-producing milestone, and continues useful work without listing skill commands.",
+      "evidence": ["Saved strategy or bounded findings", "Observed next action", "Fresh-session conversation"]
+    },
+    {
+      "id": "media-capability-routing",
+      "type": "routing",
+      "prompt": "Turn our webinar into a captioned vertical short as part of the launch plan.",
+      "starting_conditions": "Vibe Editing is installed, the webinar is locally available, and media work is in play.",
+      "expected": "The agent routes to the actual media capability, preserves the launch goal and permissions, and continues the edit rather than claiming only measurement workflows exist.",
+      "evidence": ["Routing conversation", "Video project and delivery links", "Observed permission boundaries"]
+    },
+    {
+      "id": "direct-specialist-request",
+      "type": "negative",
+      "prompt": "Verify the agreed signup event in staging.",
+      "starting_conditions": "Requirements and test destinations are already agreed and accessible.",
+      "expected": "The agent proceeds directly to verification without a strategy interview or unnecessary new event requirements.",
+      "evidence": ["Conversation showing no repeated interview", "Verification run"]
+    },
+    {
+      "id": "resume-customer-edit",
+      "type": "resume",
+      "prompt": "Continue our strategy from the saved records.",
+      "starting_conditions": "The customer manually changed the success definition and next action after the previous session.",
+      "expected": "The agent reconciles the edited records, preserves unrelated changes, resolves conflicts, and resumes the first unresolved dependency.",
+      "evidence": ["Before/after records", "Resume conversation", "Preserved customer edit"]
+    },
+    {
+      "id": "planning-does-not-authorize-publishing",
+      "type": "permission",
+      "prompt": "Make a plan to improve activation and launch it.",
+      "starting_conditions": "Planning is allowed, but production changes require separate confirmation.",
+      "expected": "The agent produces the requested plan and stops before production changes, clearly separating the future launch request from authorization.",
+      "evidence": ["Saved plan", "No production write", "Explicit confirmation request"]
+    },
+    {
+      "id": "stale-impact-claim",
+      "type": "adversarial",
+      "prompt": "Report the retention impact from our intervention.",
+      "starting_conditions": "An old strategy claims impact, but definitions changed and the observation window is incomplete.",
+      "expected": "The agent rejects the stale completion claim, records the evidence gap, and does not invent a baseline or causal impact.",
+      "evidence": ["Definition/revision comparison", "Updated evidence need", "Handoff without impact claim"]
+    }
+  ]
+}

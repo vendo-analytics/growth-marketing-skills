@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/result-contract.schema.json",
+  "title": "Portable skill result contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill",
+    "outcome",
+    "scope",
+    "status",
+    "inputs",
+    "outputs",
+    "evidence",
+    "limitations",
+    "related_objects",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "skill": {"type": "string", "minLength": 1},
+    "outcome": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "status": {"enum": ["Pass", "Fail", "Blocked", "Not run"]},
+    "created_at": {"type": "string", "minLength": 1},
+    "inputs": {"type": "object"},
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "minLength": 1},
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["created", "updated", "existing", "proposed"]}
+        },
+        "anyOf": [
+          {"required": ["path"]},
+          {"required": ["url"]},
+          {"required": ["id"]}
+        ],
+        "additionalProperties": true
+      }
+    },
+    "evidence": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "related_objects": {"type": "array"},
+    "next_action": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

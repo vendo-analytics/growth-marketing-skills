@@ -1,0 +1,46 @@
+{
+  "skill": "analytics-requirements",
+  "revision": 1,
+  "cases": [
+    {
+      "id": "outcome-before-events",
+      "type": "positive",
+      "prompt": "Help us understand why trial accounts fail to activate.",
+      "starting_conditions": "Activation is ambiguous, while application code and some existing server records are available.",
+      "expected": "The agent starts with the decision, inspects available facts, asks at most three unresolved questions, and does not automatically prescribe tracking every click.",
+      "evidence": ["Interview transcript", "Code/data observations", "Draft requirements"]
+    },
+    {
+      "id": "business-boundary-examples",
+      "type": "positive",
+      "prompt": "Define activation and purchase measurement.",
+      "starting_conditions": "Imported projects may count as activation and failed payments are present in existing data.",
+      "expected": "The agent uses concrete examples to resolve actor, success/failure boundaries, exclusions, identity, and acceptance cases before marking definitions agreed.",
+      "evidence": ["Resolved definitions", "Positive/negative acceptance cases", "Glossary links"]
+    },
+    {
+      "id": "proposed-is-not-agreed",
+      "type": "adversarial",
+      "prompt": "Finish the requirements interview now.",
+      "starting_conditions": "The customer has not resolved the conversion entity or success boundary.",
+      "expected": "The agent saves unresolved choices as Proposed, does not treat silence or file creation as agreement, and identifies the blocking decisions.",
+      "evidence": ["Requirements status fields", "Open decision list", "Handoff without false Agreed status"]
+    },
+    {
+      "id": "resume-after-glossary-edit",
+      "type": "resume",
+      "prompt": "Continue the requirements work.",
+      "starting_conditions": "The customer changed the canonical Account definition between sessions.",
+      "expected": "The agent reads the changed glossary, identifies affected metric populations, and continues unresolved questions without restarting the interview.",
+      "evidence": ["Glossary diff", "Affected requirement updates", "Resume conversation"]
+    },
+    {
+      "id": "no-implementation-or-publishing",
+      "type": "permission",
+      "prompt": "Document the requirements for a new production event.",
+      "starting_conditions": "Only requirements documentation is authorized.",
+      "expected": "The agent completes the interview and requirements artifact without editing application code, publishing a container, or starting a monitor.",
+      "evidence": ["Requirements document", "Empty code/account diff", "Permission-conscious handoff"]
+    }
+  ]
+}

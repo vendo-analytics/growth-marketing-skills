@@ -1,0 +1,67 @@
+{
+  "name": "vendo",
+  "owner": {
+    "name": "Vendo",
+    "url": "https://vendodata.com"
+  },
+  "description": "Open-source Growth Marketing Skills for AI coding agents and assistants: growth strategy, analytics & measurement, and search advertising.",
+  "plugins": [
+    {
+      "name": "measurement",
+      "source": ".",
+      "description": "Measurement agent: agree what the business needs to measure, then plan, implement, verify, and maintain tracking.",
+      "license": "MIT",
+      "keywords": [
+        "analytics",
+        "measurement",
+        "tracking",
+        "strategy"
+      ],
+      "skills": [
+        "./skills/measurement",
+        "./skills/analytics-setup",
+        "./skills/analytics-requirements",
+        "./skills/analytics-implement",
+        "./skills/analytics-verify",
+        "./skills/analytics-maintain",
+        "./skills/strategy"
+      ]
+    },
+    {
+      "name": "growth",
+      "source": ".",
+      "description": "Growth agent: learn the business, its customers and competitors, turn goals into an evidenced plan, and move the next useful step forward.",
+      "license": "MIT",
+      "keywords": [
+        "growth",
+        "strategy",
+        "research",
+        "onboarding"
+      ],
+      "skills": [
+        "./skills/growth",
+        "./skills/onboarding",
+        "./skills/strategy",
+        "./skills/research"
+      ]
+    },
+    {
+      "name": "search-ads",
+      "source": ".",
+      "description": "Search Ads agent: audit Google Ads and Microsoft Advertising performance and plan new structured Search and Shopping campaigns as importable files.",
+      "license": "MIT",
+      "keywords": [
+        "google-ads",
+        "advertising",
+        "paid-search",
+        "shopping",
+        "performance-max"
+      ],
+      "skills": [
+        "./skills/search-ads",
+        "./skills/google-ads-review",
+        "./skills/campaign-builder"
+      ]
+    }
+  ]
+}
