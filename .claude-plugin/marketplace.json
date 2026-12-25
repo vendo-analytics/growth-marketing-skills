@@ -62,6 +62,33 @@
         "./skills/google-ads-review",
         "./skills/campaign-builder"
       ]
+    },
+    {
+      "name": "ai-adoption",
+      "source": ".",
+      "description": "AI Adoption & Delivery skills by CBY Studio: choose, scope, plan, buy, trial, test, judge, and roll out AI safely in small and mid-sized businesses.",
+      "license": "MIT",
+      "keywords": [
+        "ai-adoption",
+        "ai-governance",
+        "process-improvement",
+        "kaizen",
+        "procurement",
+        "testing",
+        "rollout"
+      ],
+      "skills": [
+        "./skills/choose-a-first-ai-project",
+        "./skills/ten-parts-of-an-ai-project",
+        "./skills/plan-an-ai-system",
+        "./skills/four-ways-to-bring-in-ai",
+        "./skills/buy-ai-without-lock-in",
+        "./skills/ai-project-checklist",
+        "./skills/run-an-ai-trial",
+        "./skills/test-before-you-rely-on-it",
+        "./skills/judge-an-ai-project",
+        "./skills/put-ai-into-daily-use"
+      ]
     }
   ]
 }
