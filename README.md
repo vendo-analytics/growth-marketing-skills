@@ -88,3 +88,9 @@ Browse all 71 skills (available and upcoming roadmap) at **[vendodata.com/skills
 ## License
 
 MIT © 2026 Vendo. See [LICENSE](LICENSE).
+
+## More from Vendo
+
+- [Vendo Marketing Data Platform](https://vendodata.com)
+- [Vendo Skill Library](https://vendodata.com/skills)
+- [Vendo Open Source Hub](https://vendodata.com/open-source)
